@@ -25,7 +25,8 @@ std::vector<std::byte> Tree::serialize() const {
         // Actually let's use a simple binary format for robustness.
         // Format: mode(6 bytes) + space + type + space + name + \0 + id_bytes(32)
         // We'll use text for readability and determinism.
-        std::string line = mode_str + " " + to_string(entry.type) + " " + entry.name + "\0" + entry.id + "\n";
+        std::string line = mode_str + " " + to_string(entry.type) + " " + entry.name
+                         + std::string(1, '\0') + entry.id + "\n";
         for (char c : line) {
             buf.push_back(static_cast<std::byte>(c));
         }
