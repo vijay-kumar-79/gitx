@@ -30,7 +30,7 @@ int cmd_add(const std::vector<std::string>& args) {
             return 1;
         }
 
-        std::vector<std::filesystem::path> files_to_add;
+        std::vector<std::string> files_to_add;
 
         if (std::filesystem::is_regular_file(target)) {
             // Check it's not inside .gitx/
@@ -40,7 +40,7 @@ int cmd_add(const std::vector<std::string>& args) {
             if (rel_str.find(".gitx/") == 0 || rel_str.find(".gitx\\") == 0) {
                 return 0;
             }
-            files_to_add.push_back(rel);
+            files_to_add.push_back(rel_str);
         } else if (std::filesystem::is_directory(target)) {
             auto all_files = list_files(repo->root());
             auto target_rel = std::filesystem::relative(target, repo->root());
@@ -53,7 +53,7 @@ int cmd_add(const std::vector<std::string>& args) {
                 for (auto& c : f_str) { if (c == '\\') c = '/'; }
                 for (auto& c : t_str) { if (c == '\\') c = '/'; }
                 if (f_str.substr(0, t_str.size()) == t_str) {
-                    files_to_add.push_back(f);
+                    files_to_add.push_back(f_str);
                 }
             }
         }
@@ -68,7 +68,7 @@ int cmd_add(const std::vector<std::string>& args) {
             auto mtime = static_cast<uint64_t>(
                 std::filesystem::last_write_time(full_path).time_since_epoch().count());
 
-            index.add_entry(file.string(), IndexEntry{id, file_size, mtime});
+            index.add_entry(file, IndexEntry{id, file_size, mtime});
         }
 
         repo->save_index();
