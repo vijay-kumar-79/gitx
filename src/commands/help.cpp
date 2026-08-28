@@ -15,6 +15,7 @@ int cmd_help(const std::vector<std::string>& args) {
     std::cout << "  write-tree        Create a tree object from the index\n";
     std::cout << "  commit            Record changes to the repository\n";
     std::cout << "  log               Show commit logs\n";
+    std::cout << "  revert            Restore working directory to a previous commit\n";
     std::cout << "  help              Show this help message\n";
     return 0;
 }

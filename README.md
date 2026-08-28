@@ -115,6 +115,7 @@ gitx status                        # Show working tree status
 gitx write-tree                    # Build tree from index
 gitx commit -m "<message>"         # Create a commit
 gitx log                           # Show commit history
+gitx revert <commit_hash>          # Restore working tree to a previous commit
 gitx help                          # List commands
 ```
 
@@ -143,11 +144,12 @@ gitx log             # Shows two commits with parent linkage
 - No remote operations (push/pull/fetch)
 - No compression, pack files, or GC
 - No rename detection in status
+- Revert is full-tree only (no path-scoped revert)
 - Uncompressed object storage (for simplicity)
 
 ## Roadmap
 
-- **V2:** diff, branch, checkout
+- **V2:** diff, branch, checkout, revert improvements
 - **V3:** merge, stash, tags, reflog
 - **V4:** remote push/pull/fetch/clone
 - **V5:** commit graph viewer, diff viewer

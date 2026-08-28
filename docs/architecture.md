@@ -6,7 +6,7 @@
 ┌─────────────┐
 │   CLI/Main  │  main.cpp — argument parsing, command dispatch
 ├─────────────┤
-│  Commands   │  init, hash-object, cat-object, add, status, write-tree, commit, log, help
+│  Commands   │  init, hash-object, cat-object, add, status, write-tree, commit, log, revert, help
 ├─────────────┤
 │ Repository  │  .gitx/ management, HEAD, index loading/saving
 ├─────────────┤
