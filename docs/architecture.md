@@ -45,15 +45,6 @@ src/
   repository.cpp         Repo discovery, init, HEAD management
   commands/*.cpp         One file per command
   utils/*.cpp            Utility implementations
-
-tests/
-  test_hash.cpp          7 tests
-  test_blob.cpp          6 tests
-  test_tree.cpp          5 tests
-  test_commit.cpp        7 tests
-  test_object_store.cpp  5 tests
-  test_index.cpp         8 tests
-  test_integration.cpp   6 tests
 ```
 
 ## Key Design Decisions

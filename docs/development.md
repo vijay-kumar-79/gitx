@@ -4,7 +4,6 @@
 
 - CMake 3.20+
 - C++20 compiler (GCC 10+, Clang 12+, or MSVC 2019+)
-- GoogleTest (fetched automatically by CMake)
 
 ## Build
 
@@ -13,26 +12,12 @@ cmake -S . -B build
 cmake --build build
 ```
 
-## Test
-
-```bash
-cd build
-ctest
-# Or with verbose output:
-ctest --output-on-failure
-# Or run the test binary directly:
-./Debug/gitx_tests
-# Filter tests:
-./Debug/gitx_tests --gtest_filter="HashTest.*"
-```
-
 ## Project Structure
 
 Follows the layered architecture described in `docs/architecture.md`. Key conventions:
 
 - **Headers:** `include/gitx/*.hpp` — public interfaces
 - **Sources:** `src/*.cpp` — implementations
-- **Tests:** `tests/*.cpp` — one test file per component
 - **Commands:** `src/commands/*.cpp` — one file per CLI command
 
 ## Adding a New Command
@@ -40,8 +25,7 @@ Follows the layered architecture described in `docs/architecture.md`. Key conven
 1. Add declaration to `include/gitx/commands/commands.hpp`
 2. Create `src/commands/<name>.cpp` implementing the function
 3. Add dispatch entry to `src/main.cpp`
-4. Add tests to `tests/test_<name>.cpp`
-5. Update `README.md` and `docs/`
+4. Update `README.md` and `docs/`
 
 ## Adding a New Object Type
 
