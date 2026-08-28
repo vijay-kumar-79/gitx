@@ -100,9 +100,6 @@ Walk from HEAD: read commit → print → follow `parent` link → repeat until 
 cmake -S . -B build
 cmake --build build
 
-# Run tests
-cd build && ctest
-
 # Use the executable
 ./build/gitx help
 ```
@@ -139,18 +136,6 @@ gitx add hello.txt
 gitx commit -m "Update greeting"
 gitx log             # Shows two commits with parent linkage
 ```
-
-## Testing
-
-44 automated tests covering:
-
-- **Hash:** SHA-256 correctness, known vectors, binary data, empty input
-- **ObjectStore:** write/read/exists, duplicate writes, sharded storage
-- **Blob:** content identity, empty/binary content
-- **Tree:** deterministic ordering, single/multiple/empty entries
-- **Commit:** root vs child commits, serialization, parent linkage
-- **Index:** add/update/remove, save/load roundtrip, sorted paths
-- **Integration:** init→add→commit→log, two-commit parent linkage
 
 ## Limitations
 
