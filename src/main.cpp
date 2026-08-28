@@ -24,6 +24,7 @@ int main(int argc, char* argv[]) {
     if (command == "write-tree") return gitx::cmd_write_tree(args);
     if (command == "commit") return gitx::cmd_commit(args);
     if (command == "log") return gitx::cmd_log(args);
+    if (command == "revert") return gitx::cmd_revert(args);
     if (command == "help") return gitx::cmd_help(args);
 
     std::cerr << "Unknown command: " << command << "\n";
