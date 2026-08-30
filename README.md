@@ -1,4 +1,4 @@
-# GitX V1
+# GitX
 
 A Git-like local version control system built from scratch in C++20.
 
